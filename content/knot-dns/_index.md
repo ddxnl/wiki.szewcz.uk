@@ -2,7 +2,7 @@
 title = "Knot DNS"
 +++
 
-[Knot DNS](https://www.knot-dns.cz/), - autorytatywny serwer DNS[^1] rozwijanym przez CZ.NIC. Oficialną dokumentację znajdziesz [tu](https://www.knot-dns.cz/documentation/).
+[Knot DNS](https://www.knot-dns.cz/), - autorytatywny serwer DNS[^1] aka. nameserver rozwijanym przez CZ.NIC. Oficialną dokumentację znajdziesz [tu](https://www.knot-dns.cz/documentation/).
 
 [^1]:serwer przechowujący rekordy dla określonych domen, działając jako punkt odniesienia dla adresów IP i rekordów DNS.
 
