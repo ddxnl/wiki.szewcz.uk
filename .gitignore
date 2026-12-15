@@ -3,3 +3,7 @@ public/
 node_modules/
 package.json
 package-lock.json
+
+# binarka Zoli pobierana przez deploy/install-zola.sh
+/zola
+zola.tar.gz
