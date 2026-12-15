@@ -1,0 +1,58 @@
+{#
+  Strona licencji nie należy do żadnej sekcji (katalog content/prawne/ nie ma
+  _index.md), dzięki czemu nie pojawia się w menu ani w liście podstron.
+  default.html motywu wymaga jednak sekcji, więc ten szablon ma własny,
+  uproszczony układ oparty na klasach CSS motywu.
+#}
+<!DOCTYPE html>
+<html lang="pl">
+
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="{{ get_url(path = 'main.css') | safe }}">
+        <title>{{ config.title }} | {{ page.title }}</title>
+    </head>
+
+    <body>
+        <main class="container">
+            <nav class="n:menu" aria-label="Spis treści">
+                <input type="checkbox" class="n:toggle" aria-label="Spis treści">
+                <ol class="n:pages">
+                    <li><a href="{{ get_url(path = '@/_index.md') | safe }}">{{ config.title }}</a></li>
+                </ol>
+                {% if page.toc %}
+                    <hr>
+                    <ol class="n:headings">
+                        {% for h in page.toc %}
+                            <li>
+                                <a href="#{{ h.id }}">{{ h.title }}</a>
+                                {% if h.children %}
+                                    <details open>
+                                        <summary class="n:icon" aria-label="Podsekcje: {{ h.title }}"></summary>
+                                        <ol>
+                                            {% for c in h.children %}
+                                                <li><a href="#{{ c.id }}">{{ c.title }}</a></li>
+                                            {% endfor %}
+                                        </ol>
+                                    </details>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ol>
+                {% endif %}
+            </nav>
+
+            <article class="content">
+                <header>
+                    <h1><a href="{{ get_url(path = page.path, trailing_slash = true) | safe }}">{{ page.title }}</a></h1>
+                </header>
+
+                {{ page.content | safe }}
+
+                {% include "includes/footer.html" %}
+            </article>
+        </main>
+    </body>
+
+</html>

@@ -1,0 +1,22 @@
+title = "szewcz.uk wiki"
+base_url = "https://wiki.szewcz.uk"
+theme = "wiki-like"
+default_language = "pl"
+compile_sass = true        # wymagane przez motyw
+build_search_index = false # nieużywane przez motyw
+generate_feeds = false     # nieużywane przez motyw
+minify_html = true         # wymagane przez motyw (poprawne renderowanie białych znaków)
+
+[markdown]
+bottom_footnotes = true    # wymagane przez motyw (przypisy jako sidenotes)
+highlighting.light_theme = "github-light"
+highlighting.dark_theme = "github-dark"
+smart_punctuation = true   # wymagane przez motyw
+insert_anchor_links = "heading" # wymagane przez motyw
+
+[extra]
+# KaTeX i Mermaid renderują się domyślnie po stronie klienta (z CDN jsDelivr),
+# ale tylko na stronach, które ich używają. Renderowanie po stronie serwera
+# wymaga Node.js i skryptów z themes/wiki-like/scripts/ po `zola build`.
+server_side_katex = false
+server_side_mermaid = false
